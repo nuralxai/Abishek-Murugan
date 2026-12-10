@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abishek Murugan · 3D design preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#040206;--violet:#3B0F6A;--cyan:#64E9F5;--text:#f3effa;--muted:#aaa0bd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px;font-weight:600}
+nav{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:16px;min-height:600px}
+.pill{display:inline-block;border:1px solid var(--violet);background:#3B0F6A55;border-radius:99px;padding:7px 14px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em}
+h1{font-size:clamp(46px,7vw,84px);line-height:.98;letter-spacing:-.04em;margin:24px 0}
+h1 span{color:var(--cyan);text-shadow:0 0 36px #64E9F566}
+p{color:var(--muted);line-height:1.65}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--violet);color:var(--text);background:#3B0F6A33}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:var(--bg);box-shadow:0 0 34px #64E9F566}
+.stage{position:relative;height:560px;min-width:0}
+.stage::before{content:"";position:absolute;inset:6%;background:radial-gradient(circle,#3B0F6Acc,transparent 68%);filter:blur(30px)}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#hero3d:active{cursor:grabbing}
+.chip{position:absolute;background:#3B0F6A66;border:1px solid #8b5cd655;backdrop-filter:blur(12px);border-radius:14px;padding:12px 16px;font-size:12px;color:var(--muted);pointer-events:none}
+.chip b{display:block;color:var(--text);font-size:15px}
+.c1{top:12%;right:0}.c2{bottom:12%;left:2%}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:60px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(170deg,#3B0F6A88,#3B0F6A18);border:1px solid #3B0F6A;border-radius:18px;padding:20px}
+.card canvas{width:100%;aspect-ratio:1;display:block}
+.card h3{font-size:17px;margin:8px 0}
+.card p{font-size:14px}
+html{scroll-behavior:smooth}
+nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--text)}
+.lead{color:var(--text);font-size:20px;margin-bottom:12px}
+#phrase{color:#c39bff}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--violet);border-radius:18px;background:#3B0F6A22}
+.facts div{padding:18px 20px;font:500 11px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.facts b{display:block;margin-top:8px;color:var(--text);font:600 15px Manrope,sans-serif;letter-spacing:0;text-transform:none}
+.marquee{overflow:hidden;border-block:1px solid #3B0F6A88;margin-top:56px;padding:16px 0;white-space:nowrap;color:var(--muted);font:500 13px 'JetBrains Mono',monospace}
+.track{display:inline-block;animation:slide 45s linear infinite}
+.track span::after{content:"✦";margin:0 22px;color:#8b5cd6}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{scroll-margin-top:20px}
+.kicker{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#c39bff;margin-top:90px;text-transform:uppercase}
+.kicker+h2{margin-top:12px;max-width:720px}
+.roles{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:32px;counter-reset:r}
+.roles li{counter-increment:r;border-top:1px solid #3B0F6A;padding:18px 0;font-size:19px;font-weight:600}
+.roles li::before{content:"0" counter(r);margin-right:18px;font:500 12px 'JetBrains Mono',monospace;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags i{font:500 11px 'JetBrains Mono',monospace;font-style:normal;border:1px solid #6b2fb5;border-radius:99px;padding:4px 10px;color:#d6c8ee}
+.timeline{border-left:1px solid #6b2fb5;margin-left:6px}
+.job{position:relative;padding:0 0 34px 30px}
+.job::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:#c39bff;box-shadow:0 0 14px #8b3dff}
+.job h3{font-size:20px}
+.job small{display:block;margin:4px 0 8px;color:#c39bff;font-size:13px}
+.job p{max-width:700px}
+.cta{margin:90px 0 40px;padding:48px 32px;text-align:center;border:1px solid var(--violet);border-radius:24px;background:radial-gradient(circle at 50% 0,#3B0F6Acc,#3B0F6A18 70%)}
+.cta .kicker{margin-top:0}.cta h2{margin:14px auto}.cta .btns{justify-content:center}
+footer{padding-bottom:32px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}.stage{height:400px}.grid,.facts{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:560px){.grid,.roles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.marquee{overflow-x:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="wrap" id="top"><span>Abishek Murugan</span><nav><a href="#top">Home</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill">PHARMACOLOGY × COMPUTATION</span>
+      <h1>Abishek<br><span>Murugan.</span></h1>
+      <div class="lead">Using AI to <span id="phrase">decode biology</span></div>
+      <p>I work where pharmacology meets computation, using AI and data to move drug discovery and clinical research forward. My background spans research management, AI drug discovery, clinical research, and data science and analytics.</p>
+      <div class="btns">
+        <a class="btn primary" href="#experience">View experience</a>
+        <a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=Abishek%20Murugan">LinkedIn</a>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="hero3d" aria-label="Rotating 3D protein ribbon"></canvas>
+      <div class="chip c1">Focus<b>AI drug discovery</b></div>
+      <div class="chip c2">Training<b>Doctor of Pharmacy</b></div>
+    </div>
+  </section>
+  <div class="facts">
+    <div>Discipline<b>Digital biology</b></div>
+    <div>Training<b>Doctor of Pharmacy</b></div>
+    <div>Focus<b>AI drug discovery</b></div>
+    <div>Practice<b>Clinical research · Data science</b></div>
+  </div>
+  <div class="marquee"><div class="track"><span>Digital Biologist</span><span>Doctor of Pharmacy</span><span>Research Manager</span><span>AI Drug Discovery Researcher</span><span>Clinical Research Intern</span><span>Data Science &amp; Analytics Intern</span><span>Machine Learning</span><span>Cheminformatics</span><span>Target Identification</span><span>Clinical Trials</span><span>GCP</span><span>Pharmacotherapy</span><span>Python</span><span>SQL</span><span>Statistics</span><span>Visualization</span><span>Computational Biology</span><span>Bioinformatics</span><span>Systems Biology</span><span aria-hidden="true"></span><span>Digital Biologist</span><span>Doctor of Pharmacy</span><span>Research Manager</span><span>AI Drug Discovery Researcher</span><span>Clinical Research Intern</span><span>Data Science &amp; Analytics Intern</span><span>Machine Learning</span><span>Cheminformatics</span><span>Target Identification</span><span>Clinical Trials</span><span>GCP</span><span>Pharmacotherapy</span><span>Python</span><span>SQL</span><span>Statistics</span><span>Visualization</span><span>Computational Biology</span><span>Bioinformatics</span><span>Systems Biology</span></div></div>
+  <section>
+    <div class="kicker">01 · Roles</div>
+    <h2>A clinician’s training with a computational toolkit.</h2>
+    <ol class="roles">
+      <li>Digital Biologist</li>
+      <li>Doctor of Pharmacy</li>
+      <li>Research Manager</li>
+      <li>AI Drug Discovery Researcher</li>
+      <li>Clinical Research Intern</li>
+      <li>Data Science &amp; Analytics Intern</li>
+    </ol>
+  </section>
+  <section id="research">
+    <div class="kicker">02 · Research</div>
+    <h2>Areas of focus</h2>
+    <div class="grid">
+      <article class="card"><canvas data-model="molecule"></canvas><h3>AI-driven drug discovery</h3><p>Using machine learning to find, rank, and refine drug candidates faster.</p><div class="tags"><i>Machine Learning</i><i>Cheminformatics</i><i>Target Identification</i></div></article>
+      <article class="card"><canvas data-model="capsule"></canvas><h3>Clinical research</h3><p>Supporting rigorous, well-documented studies that turn therapies into evidence.</p><div class="tags"><i>Clinical Trials</i><i>GCP</i><i>Pharmacotherapy</i></div></article>
+      <article class="card"><canvas data-model="data"></canvas><h3>Data science &amp; analytics</h3><p>Turning research and healthcare data into decisions people can act on.</p><div class="tags"><i>Python</i><i>SQL</i><i>Statistics</i><i>Visualization</i></div></article>
+      <article class="card"><canvas data-model="helix"></canvas><h3>Digital biology</h3><p>Modeling biological systems with data to understand disease and treatment response.</p><div class="tags"><i>Computational Biology</i><i>Bioinformatics</i><i>Systems Biology</i></div></article>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="kicker">03 · Experience</div>
+    <h2>Path so far</h2>
+    <div class="timeline">
+      <div class="job"><h3>Research Manager</h3><small>Organization name (to be added)</small><p>Leads research programs from study design through delivery, coordinating teams, timelines, and data across scientific and clinical workstreams.</p></div>
+      <div class="job"><h3>AI Drug Discovery Researcher</h3><small>Organization name (to be added)</small><p>Applies machine learning and computational biology to identify and prioritize drug candidates.</p></div>
+      <div class="job"><h3>Clinical Research Intern</h3><small>Organization name (to be added)</small><p>Supported clinical studies with data collection, documentation, and protocol adherence.</p></div>
+      <div class="job"><h3>Data Science &amp; Analytics Intern</h3><small>Organization name (to be added)</small><p>Analyzed healthcare and research data to surface trends and support evidence-based decisions.</p></div>
+    </div>
+  </section>
+  <section class="cta" id="contact">
+    <div class="kicker">04 · Collaborate</div>
+    <h2>Working on drug discovery, clinical research, or health data?</h2>
+    <p>I’m open to research collaborations, roles, and conversations about AI in pharmaceutical science.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://agent-6b1a329e648d6cb18--abishek-murugan-website.netlify.app/contact">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=Abishek%20Murugan">Connect on LinkedIn</a>
+    </div>
+  </section>
+  <footer>Abishek Murugan</footer>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V = (x=0,y=0,z=0) => new THREE.Vector3(x,y,z);
+
+function setup(renderer){
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .25;
+  for (const [color, power, x, y, z] of [[0x64E9F5,5,-4,2,3],[0x8b3dff,7,4,-1,2],[0x64E9F5,3,2,3,-4],[0xffffff,.8,0,4,4]]) {
+    const l = new THREE.DirectionalLight(color, power); l.position.set(x,y,z); scene.add(l);
+  }
+  return scene;
+}
+const gloss = (color, extra={}) => new THREE.MeshPhysicalMaterial({ color, metalness:.75, roughness:.18, clearcoat:1, iridescence:.8, iridescenceIOR:1.6, ...extra });
+const glow = new THREE.MeshStandardMaterial({ color:0x64E9F5, emissive:0x64E9F5, emissiveIntensity:.7, roughness:.3 });
+const violet = gloss(0x5a1fa0);
+const accent = gloss(0xc39bff, { metalness:.35 });
+const ball = (r, mat, p) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r,32,24), mat); m.position.copy(p); return m; };
+const rod = (a, b, r, mat) => {
+  const d = b.clone().sub(a);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12), mat);
+  m.position.copy(a).addScaledVector(d,.5);
+  m.quaternion.setFromUnitVectors(V(0,1,0), d.normalize());
+  return m;
+};
+
+// Hero: a twisting protein-style ribbon on a closed knot, with a ligand at its centre.
+function ribbon(){
+  const N = 600, M = 48, pos = [], idx = [];
+  const path = t => { const a = t*Math.PI*2, r = 1.5 + .55*Math.cos(3*a); return V(r*Math.cos(2*a), r*Math.sin(2*a), .8*Math.sin(3*a)); };
+  const frames = new THREE.CatmullRomCurve3(Array.from({length:200},(_,i)=>path(i/200)), true);
+  const f = frames.computeFrenetFrames(N, true);
+  for (let i=0;i<=N;i++){
+    const t = i/N, p = frames.getPointAt(t % 1), twist = t*Math.PI*4;
+    const w = .42 + .14*Math.sin(t*Math.PI*6);
+    for (let j=0;j<=M;j++){
+      const a = j/M*Math.PI*2, x = Math.cos(a)*w, y = Math.sin(a)*.09;
+      const u = x*Math.cos(twist) - y*Math.sin(twist), v = x*Math.sin(twist) + y*Math.cos(twist);
+      const q = p.clone().addScaledVector(f.normals[i],u).addScaledVector(f.binormals[i],v);
+      pos.push(q.x,q.y,q.z);
+    }
+  }
+  for (let i=0;i<N;i++) for (let j=0;j<M;j++){
+    const a = i*(M+1)+j, b = a+M+1;
+    idx.push(a,b,a+1, b,b+1,a+1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, gloss(0x4a1590, { side:THREE.DoubleSide }));
+}
+
+const models = {
+  molecule(tip = accent){
+    const g = new THREE.Group();
+    const ring = Array.from({length:6},(_,i)=>V(Math.cos(i*Math.PI/3), Math.sin(i*Math.PI/3), 0));
+    ring.forEach((p,i)=>{
+      g.add(ball(.24, violet, p), rod(p, ring[(i+1)%6], .07, violet));
+      if (i%2===0){ const o = p.clone().multiplyScalar(1.7); o.z = i===2 ? .4 : -.2; g.add(rod(p,o,.06,violet), ball(.2, tip, o)); }
+    });
+    return g;
+  },
+  capsule(){
+    const g = new THREE.Group();
+    const half = (mat, dir) => {
+      const h = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.8,48,1,true), mat); body.position.y = .4;
+      h.add(body, new THREE.Mesh(new THREE.SphereGeometry(.6,48,24,0,Math.PI*2,0,Math.PI/2), mat));
+      h.children[1].position.y = .8;
+      if (dir<0) h.rotation.z = Math.PI;
+      h.position.y = dir*.04; return h;
+    };
+    g.add(half(gloss(0x7a2fd0),1), half(accent,-1));
+    g.rotation.z = -.7; return g;
+  },
+  data(){
+    const g = new THREE.Group();
+    const h = [[.5,.9,.7],[.8,1.4,1.1],[1.1,1.7,2.3]];
+    h.forEach((row,z)=>row.forEach((v,x)=>{
+      const b = new THREE.Mesh(new THREE.BoxGeometry(.42,v,.42), x===2&&z===2 ? accent : violet);
+      b.position.set((x-1)*.62, v/2-1, (z-1)*.62); g.add(b);
+    }));
+    return g;
+  },
+  helix(){
+    const g = new THREE.Group(); let prev;
+    for (let i=0;i<18;i++){
+      const a = i*.55, y = (i-8.5)*.17;
+      const p = V(Math.cos(a)*.7, y, Math.sin(a)*.7), q = V(-p.x, y, -p.z);
+      g.add(ball(.13, violet, p), ball(.13, accent, q), rod(p,q,.028,violet));
+      if (prev) g.add(rod(prev[0],p,.045,violet), rod(prev[1],q,.045,violet));
+      prev = [p,q];
+    }
+    return g;
+  }
+};
+
+const phrases = ['accelerate drug discovery','decode biology','design better molecules','read clinical data'];
+let n = 1;
+if (!still) setInterval(() => document.getElementById('phrase').textContent = phrases[n = (n+1) % phrases.length], 2600);
+
+// Hero renderer
+const heroCanvas = document.getElementById('hero3d');
+const heroR = new THREE.WebGLRenderer({ canvas:heroCanvas, antialias:true, alpha:true });
+heroR.setPixelRatio(Math.min(devicePixelRatio,2));
+const heroS = setup(heroR), heroC = new THREE.PerspectiveCamera(36,1,.1,50);
+const hero = new THREE.Group(), knot = ribbon(), ligand = models.molecule(glow);
+ligand.scale.setScalar(.34); hero.add(knot, ligand); heroS.add(hero);
+let dragX = 0, dragY = 0, last = null;
+heroCanvas.addEventListener('pointerdown', e => { last = [e.clientX,e.clientY]; heroCanvas.setPointerCapture(e.pointerId); });
+heroCanvas.addEventListener('pointermove', e => {
+  if (!last) return;
+  dragY += (e.clientX-last[0])*.008; dragX += (e.clientY-last[1])*.008; last = [e.clientX,e.clientY];
+  if (still) draw(0);
+});
+for (const ev of ['pointerup','pointercancel']) heroCanvas.addEventListener(ev, () => last = null);
+
+// One offscreen renderer shared by the four research cards
+const miniR = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+miniR.setPixelRatio(1); miniR.setSize(480,480);
+const miniS = setup(miniR), miniC = new THREE.PerspectiveCamera(36,1,.1,50);
+miniC.position.set(0,1,5.6); miniC.lookAt(0,0,0);
+const minis = [...document.querySelectorAll('canvas[data-model]')].map(c => {
+  c.width = c.height = 480;
+  return { c, ctx:c.getContext('2d'), m:models[c.dataset.model]() };
+});
+
+const visible = new Set();
+const io = new IntersectionObserver(es => { es.forEach(e => visible[e.isIntersecting?'add':'delete'](e.target)); if (still) draw(0); });
+[heroCanvas, ...minis.map(x=>x.c)].forEach(c => io.observe(c));
+
+function draw(t){
+  if (visible.has(heroCanvas)){
+    const w = heroCanvas.clientWidth, h = heroCanvas.clientHeight;
+    heroR.setSize(w,h,false); heroC.aspect = w/h; heroC.updateProjectionMatrix();
+    heroC.position.z = 8 / Math.min(1, w/h);
+    hero.rotation.set(.25 + Math.sin(t*.3)*.15 + dragX, t*.22 + dragY, 0);
+    ligand.rotation.set(t*.5, t*.7, 0);
+    heroR.render(heroS, heroC);
+  }
+  minis.forEach(({c,ctx,m},i) => {
+    if (!visible.has(c)) return;
+    m.rotation.y = t*.6 + i;
+    miniS.add(m); miniR.render(miniS, miniC); miniS.remove(m);
+    ctx.clearRect(0,0,480,480); ctx.drawImage(miniR.domElement,0,0);
+  });
+}
+if (still) addEventListener('resize', () => draw(0));
+else heroR.setAnimationLoop(ms => draw(ms/1000));
+</script>
+</body>
+</html>
