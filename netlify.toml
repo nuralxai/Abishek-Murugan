@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Friendly address for Meta's webhook: https://YOUR-SITE.netlify.app/whatsapp-webhook
+[[redirects]]
+  from = "/whatsapp-webhook"
+  to = "/.netlify/functions/whatsapp"
+  status = 200

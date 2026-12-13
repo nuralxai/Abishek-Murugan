@@ -28,7 +28,7 @@ p{color:var(--muted);line-height:1.65}
 .chip b{display:block;color:var(--text);font-size:15px}
 .c1{top:12%;right:0}.c2{bottom:12%;left:2%}
 h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin:60px 0 28px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:linear-gradient(170deg,#3B0F6A88,#3B0F6A18);border:1px solid #3B0F6A;border-radius:18px;padding:20px}
 .card canvas{width:100%;aspect-ratio:1;display:block}
 .card h3{font-size:17px;margin:8px 0}
@@ -51,7 +51,8 @@ section{scroll-margin-top:20px}
 .roles li{counter-increment:r;border-top:1px solid #3B0F6A;padding:18px 0;font-size:19px;font-weight:600}
 .roles li::before{content:"0" counter(r);margin-right:18px;font:500 12px 'JetBrains Mono',monospace;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags i{font:500 11px 'JetBrains Mono',monospace;font-style:normal;border:1px solid #6b2fb5;border-radius:99px;padding:4px 10px;color:#d6c8ee}
+.tags a{font:500 11px 'JetBrains Mono',monospace;border:1px solid #6b2fb5;border-radius:99px;padding:4px 10px;color:#d6c8ee;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.tags a:hover,.tags a:focus-visible{background:#6b2fb5;border-color:#c39bff;color:#fff;outline:none}
 .timeline{border-left:1px solid #6b2fb5;margin-left:6px}
 .job{position:relative;padding:0 0 34px 30px}
 .job::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:#c39bff;box-shadow:0 0 14px #8b3dff}
@@ -61,7 +62,7 @@ section{scroll-margin-top:20px}
 .cta{margin:90px 0 40px;padding:48px 32px;text-align:center;border:1px solid var(--violet);border-radius:24px;background:radial-gradient(circle at 50% 0,#3B0F6Acc,#3B0F6A18 70%)}
 .cta .kicker{margin-top:0}.cta h2{margin:14px auto}.cta .btns{justify-content:center}
 footer{padding-bottom:32px;text-align:center;color:var(--muted);font-size:13px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}.stage{height:400px}.grid,.facts{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:30px}.stage{height:400px}.grid{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}nav{display:none}}
 @media(max-width:560px){.grid,.roles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none}.marquee{overflow-x:auto}}
 </style>
@@ -75,7 +76,7 @@ footer{padding-bottom:32px;text-align:center;color:var(--muted);font-size:13px}
       <span class="pill">PHARMACOLOGY × COMPUTATION</span>
       <h1>Abishek<br><span>Murugan.</span></h1>
       <div class="lead">Using AI to <span id="phrase">decode biology</span></div>
-      <p>I work where pharmacology meets computation, using AI and data to move drug discovery and clinical research forward. My background spans research management, AI drug discovery, clinical research, and data science and analytics.</p>
+      <p>I work where pharmacology meets computation, using AI and data to move drug discovery and clinical research forward. My background spans research management, AI drug discovery, and clinical research.</p>
       <div class="btns">
         <a class="btn primary" href="#experience">View experience</a>
         <a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=Abishek%20Murugan">LinkedIn</a>
@@ -91,39 +92,38 @@ footer{padding-bottom:32px;text-align:center;color:var(--muted);font-size:13px}
     <div>Discipline<b>Digital biology</b></div>
     <div>Training<b>Doctor of Pharmacy</b></div>
     <div>Focus<b>AI drug discovery</b></div>
-    <div>Practice<b>Clinical research · Data science</b></div>
+    <div>Practice<b>Clinical research</b></div>
   </div>
-  <div class="marquee"><div class="track"><span>Digital Biologist</span><span>Doctor of Pharmacy</span><span>Research Manager</span><span>AI Drug Discovery Researcher</span><span>Clinical Research Intern</span><span>Data Science &amp; Analytics Intern</span><span>Machine Learning</span><span>Cheminformatics</span><span>Target Identification</span><span>Clinical Trials</span><span>GCP</span><span>Pharmacotherapy</span><span>Python</span><span>SQL</span><span>Statistics</span><span>Visualization</span><span>Computational Biology</span><span>Bioinformatics</span><span>Systems Biology</span><span aria-hidden="true"></span><span>Digital Biologist</span><span>Doctor of Pharmacy</span><span>Research Manager</span><span>AI Drug Discovery Researcher</span><span>Clinical Research Intern</span><span>Data Science &amp; Analytics Intern</span><span>Machine Learning</span><span>Cheminformatics</span><span>Target Identification</span><span>Clinical Trials</span><span>GCP</span><span>Pharmacotherapy</span><span>Python</span><span>SQL</span><span>Statistics</span><span>Visualization</span><span>Computational Biology</span><span>Bioinformatics</span><span>Systems Biology</span></div></div>
+  <div class="marquee"><div class="track"><span>Digital Biologist</span><span>Doctor of Pharmacy</span><span>Research Officer</span><span>AI Drug Discovery Researcher</span><span>Clinical Research</span><span>Data Science &amp; Analytics</span><span>Machine Learning</span><span>Cheminformatics</span><span>Target Identification</span><span>Clinical Trials</span><span>GCP</span><span>Pharmacotherapy</span><span>Computational Biology</span><span>Bioinformatics</span><span>Systems Biology</span><span aria-hidden="true"></span><span>Digital Biologist</span><span>Doctor of Pharmacy</span><span>Research Officer</span><span>AI Drug Discovery Researcher</span><span>Clinical Research</span><span>Data Science &amp; Analytics</span><span>Machine Learning</span><span>Cheminformatics</span><span>Target Identification</span><span>Clinical Trials</span><span>GCP</span><span>Pharmacotherapy</span><span>Computational Biology</span><span>Bioinformatics</span><span>Systems Biology</span></div></div>
   <section>
     <div class="kicker">01 · Roles</div>
     <h2>A clinician’s training with a computational toolkit.</h2>
     <ol class="roles">
       <li>Digital Biologist</li>
       <li>Doctor of Pharmacy</li>
-      <li>Research Manager</li>
+      <li>Research Officer</li>
       <li>AI Drug Discovery Researcher</li>
-      <li>Clinical Research Intern</li>
-      <li>Data Science &amp; Analytics Intern</li>
+      <li>Clinical Research</li>
+      <li>Data Science &amp; Analytics</li>
     </ol>
   </section>
   <section id="research">
     <div class="kicker">02 · Research</div>
     <h2>Areas of focus</h2>
     <div class="grid">
-      <article class="card"><canvas data-model="molecule"></canvas><h3>AI-driven drug discovery</h3><p>Using machine learning to find, rank, and refine drug candidates faster.</p><div class="tags"><i>Machine Learning</i><i>Cheminformatics</i><i>Target Identification</i></div></article>
-      <article class="card"><canvas data-model="capsule"></canvas><h3>Clinical research</h3><p>Supporting rigorous, well-documented studies that turn therapies into evidence.</p><div class="tags"><i>Clinical Trials</i><i>GCP</i><i>Pharmacotherapy</i></div></article>
-      <article class="card"><canvas data-model="data"></canvas><h3>Data science &amp; analytics</h3><p>Turning research and healthcare data into decisions people can act on.</p><div class="tags"><i>Python</i><i>SQL</i><i>Statistics</i><i>Visualization</i></div></article>
-      <article class="card"><canvas data-model="helix"></canvas><h3>Digital biology</h3><p>Modeling biological systems with data to understand disease and treatment response.</p><div class="tags"><i>Computational Biology</i><i>Bioinformatics</i><i>Systems Biology</i></div></article>
+      <article class="card"><canvas data-model="molecule"></canvas><h3>AI-driven drug discovery</h3><p>Using machine learning to find, rank, and refine drug candidates faster.</p><div class="tags"><a href="definitions.html#machine-learning" target="_blank" rel="noopener" title="See definition">Machine Learning</a><a href="definitions.html#cheminformatics" target="_blank" rel="noopener" title="See definition">Cheminformatics</a><a href="definitions.html#target-identification" target="_blank" rel="noopener" title="See definition">Target Identification</a></div></article>
+      <article class="card"><canvas data-model="capsule"></canvas><h3>Clinical research</h3><p>Supporting rigorous, well-documented studies that turn therapies into evidence.</p><div class="tags"><a href="definitions.html#clinical-trials" target="_blank" rel="noopener" title="See definition">Clinical Trials</a><a href="definitions.html#gcp" target="_blank" rel="noopener" title="See definition">GCP</a><a href="definitions.html#pharmacotherapy" target="_blank" rel="noopener" title="See definition">Pharmacotherapy</a></div></article>
+      <article class="card"><canvas data-model="helix"></canvas><h3>Digital biology</h3><p>Modeling biological systems with data to understand disease and treatment response.</p><div class="tags"><a href="definitions.html#computational-biology" target="_blank" rel="noopener" title="See definition">Computational Biology</a><a href="definitions.html#bioinformatics" target="_blank" rel="noopener" title="See definition">Bioinformatics</a><a href="definitions.html#systems-biology" target="_blank" rel="noopener" title="See definition">Systems Biology</a></div></article>
     </div>
   </section>
   <section id="experience">
     <div class="kicker">03 · Experience</div>
     <h2>Path so far</h2>
     <div class="timeline">
-      <div class="job"><h3>Research Manager</h3><small>Organization name (to be added)</small><p>Leads research programs from study design through delivery, coordinating teams, timelines, and data across scientific and clinical workstreams.</p></div>
-      <div class="job"><h3>AI Drug Discovery Researcher</h3><small>Organization name (to be added)</small><p>Applies machine learning and computational biology to identify and prioritize drug candidates.</p></div>
-      <div class="job"><h3>Clinical Research Intern</h3><small>Organization name (to be added)</small><p>Supported clinical studies with data collection, documentation, and protocol adherence.</p></div>
-      <div class="job"><h3>Data Science &amp; Analytics Intern</h3><small>Organization name (to be added)</small><p>Analyzed healthcare and research data to surface trends and support evidence-based decisions.</p></div>
+      <div class="job"><h3>Research Officer</h3><small>ReAInmaker</small><p>Leads research programs from study design through delivery, coordinating teams, timelines, and data across scientific and clinical workstreams.</p></div>
+      <div class="job"><h3>AI Drug Discovery Researcher</h3><small>ReAInmaker</small><p>Applies machine learning and computational biology to identify and prioritize drug candidates.</p></div>
+      <div class="job"><h3>Clinical Research</h3><small>Alam Capital</small><p>Supported clinical studies with data collection, documentation, and protocol adherence.</p></div>
+      <div class="job"><h3>Data Science &amp; Analytics</h3><small>Microsoft</small><p>Analyzed healthcare and research data to surface trends and support evidence-based decisions.</p></div>
     </div>
   </section>
   <section class="cta" id="contact">
@@ -131,7 +131,7 @@ footer{padding-bottom:32px;text-align:center;color:var(--muted);font-size:13px}
     <h2>Working on drug discovery, clinical research, or health data?</h2>
     <p>I’m open to research collaborations, roles, and conversations about AI in pharmaceutical science.</p>
     <div class="btns">
-      <a class="btn primary" href="https://agent-6b1a329e648d6cb18--abishek-murugan-website.netlify.app/contact">Get in touch</a>
+      <a class="btn primary" href="https://wa.me/919884197299?text=Hi%20Abishek%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">Get in touch</a>
       <a class="btn" href="https://www.linkedin.com/search/results/people/?keywords=Abishek%20Murugan">Connect on LinkedIn</a>
     </div>
   </section>
@@ -291,5 +291,6 @@ function draw(t){
 if (still) addEventListener('resize', () => draw(0));
 else heroR.setAnimationLoop(ms => draw(ms/1000));
 </script>
+<script src="lights.js" defer></script>
 </body>
 </html>
